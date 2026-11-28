@@ -1,0 +1,51 @@
+/* Focused belonging-and-practice pass. Existing brand and unaffected pages stay intact. */
+.culture-moments { background: var(--cream); }
+.culture-moments .section-heading { max-width: 760px; }
+.culture-moments__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.culture-moments__grid article { display: flex; flex-direction: column; align-items: flex-start; border-top: 2px solid var(--accent-ink); padding-top: 1.5rem; min-width: 0; }
+.culture-moments__grid h3 { font-size: clamp(1.8rem, 2.6vw, 2.45rem); margin: .75rem 0 1rem; text-wrap: balance; }
+.culture-moments__grid p { font-size: 1rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 1rem; }
+.culture-moments__grid .culture-moments__context { font-size: .875rem; color: var(--accent-ink); line-height: 1.5; font-weight: 600; margin: 0; }
+.culture-moments__grid .text-link { margin-top: auto; font-size: .875rem; min-height: 44px; }
+.culture-moments__grid--work { margin-top: 3.5rem; }
+.culture-scope-note { max-width: 850px; margin-top: 2rem; color: var(--text-muted); font-size: .9rem; line-height: 1.7; }
+.culture-practice-page .editorial-split p:not(.eyebrow):not(.micro-label):not(.original-idea):not(.lead),
+.culture-practice-page .founder-story p,
+.culture-practice-page .practice-row p,
+.culture-practice-page .practice-steps p,
+.culture-practice-page .attention-grid p,
+.culture-practice-page .line-list li,
+.culture-practice-page .framework-columns p:not(.eyebrow),
+.culture-practice-page .hero-support { font-size: 1rem; }
+.culture-practice-page .work-detail p { font-size: 1rem !important; }
+.culture-practice-page .practice-steps h3 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.culture-practice-page .approach-bottom { flex-wrap: wrap; }
+.culture-practice-page .row-detail { font-size: .875rem; }
+.culture-practice-page .eyebrow { font-size: .875rem; letter-spacing: .1em; }
+.culture-practice-page .belonging-thesis { border-top: 1px solid var(--soft-line); }
+.culture-practice-page .belonging-thesis h2 { max-width: 520px; }
+/* Coaching-first hierarchy; retain the existing typography and colors. */
+.culture-practice-page .coaching-details { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.culture-practice-page .coaching-details p,
+.culture-practice-page .coaching-card p { font-size: 1rem !important; }
+.culture-practice-page .team-attention > p:not(.eyebrow) { max-width: 760px; font-size: 1rem; line-height: 1.8; margin-bottom: 1.25rem; color: var(--text-muted); }
+.culture-practice-page .line-list + .btn { margin-top: 1.5rem; }
+/* Class IV: preserve the editorial layout, tighten double section padding, improve reading size. */
+.culture-practice-page.el-page .el-hero > .section-shell,
+.culture-practice-page.el-page .el-section > .section-shell,
+.culture-practice-page.el-page .page-close > .section-shell { padding-block: 0; }
+.culture-practice-page.el-page .el-hero { padding-top: 10rem; }
+.culture-practice-page.el-page .condition p,
+.culture-practice-page.el-page .curriculum-steps span,
+.culture-practice-page.el-page .offer-card li { font-size: 1rem; }
+.culture-practice-page.el-page .el-hero p:not(.eyebrow):not(.lead),
+.culture-practice-page.el-page .model__header p,
+.culture-practice-page.el-page .offer-card p { color: #d4d1cd; }
+@media (max-width: 800px) {
+  .culture-practice-page .coaching-details { grid-template-columns: 1fr; }
+  .culture-moments__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .culture-moments__grid article { padding-top: 1.25rem; }
+  .culture-moments__grid .text-link { margin-top: .25rem; }
+  .culture-practice-page .approach-bottom { align-items: flex-start; }
+  .culture-practice-page.el-page .el-hero { padding-top: 8rem; }
+}

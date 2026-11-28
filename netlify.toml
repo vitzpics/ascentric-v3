@@ -42,6 +42,11 @@
   status = 200
 
 [[redirects]]
+  from = "/class-iv-leadership"
+  to   = "/class-iv-leadership.html"
+  status = 200
+
+[[redirects]]
   from = "/coaching-session"
   to   = "/coaching-session.html"
   status = 200
