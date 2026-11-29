@@ -78,6 +78,16 @@
 
 # New local refinement routes, effective only after an approved deployment.
 [[redirects]]
+  from = "/summit-session"
+  to = "/summit-session.html"
+  status = 200
+
+[[redirects]]
+  from = "/executive-coaching"
+  to = "/executive-coaching.html"
+  status = 200
+
+[[redirects]]
   from = "/approach"
   to = "/approach.html"
   status = 200

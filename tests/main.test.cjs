@@ -33,12 +33,13 @@ test('A network failure preserves the message and enables retry', async () => {
 test('Current and legacy inquiry links select an available buyer-facing option', () => {
  const html = fs.readFileSync(path.join(__dirname, '../contact.html'), 'utf8');
  const options = [...html.matchAll(/<option>(.*?)<\/option>/g)].map(m => m[1].replaceAll('&amp;', '&'));
- assert.equal(options.length, 6);
+ assert.equal(options.length, 7);
  const cases = {
-   strategy: 'Culture Transformation', culture: 'Culture Transformation',
-   'leadership-development': 'Leadership Development', leadership: 'Executive Coaching',
+   strategy: 'Culture Consulting', culture: 'Culture Consulting',
+   'leadership-development': 'Team Development', 'team-development': 'Team Development',
+   'summit-session': 'Summit Session', leadership: 'Executive Coaching',
    coaching: 'Executive Coaching', 'eq-i': 'Executive Coaching',
-   'class-iv': 'Leadership Development', 'culture-cartography': 'Culture Transformation',
+   'class-iv': 'Team Development', 'culture-cartography': 'Culture Consulting',
    speaking: 'Speaking / Workshop / Offsite', offsites: 'Speaking / Workshop / Offsite',
    partnership: 'Partnership', partnerships: 'Partnership'
  };

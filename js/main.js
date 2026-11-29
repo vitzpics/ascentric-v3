@@ -113,9 +113,11 @@
   const button = form.querySelector('[type="submit"]');
   const select = document.getElementById('interest');
   const interestMap = {
-    'strategy': 'Culture Transformation',
-    'culture': 'Culture Transformation',
-    'leadership-development': 'Leadership Development',
+    'strategy': 'Culture Consulting',
+    'culture': 'Culture Consulting',
+    'leadership-development': 'Team Development',
+    'team-development': 'Team Development',
+    'summit-session': 'Summit Session',
     'leadership': 'Executive Coaching',
     'coaching': 'Executive Coaching',
     'speaking': 'Speaking / Workshop / Offsite',
@@ -123,8 +125,8 @@
     'partnership': 'Partnership',
     'partnerships': 'Partnership',
     // Keep existing method links useful without making methods buyer-facing options.
-    'class-iv': 'Leadership Development',
-    'culture-cartography': 'Culture Transformation',
+    'class-iv': 'Team Development',
+    'culture-cartography': 'Culture Consulting',
     'eq-i': 'Executive Coaching'
   };
   const requestedInterest = new URLSearchParams(window.location.search).get('interest');
