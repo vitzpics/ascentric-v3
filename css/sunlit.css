@@ -109,3 +109,74 @@
  .sunlit-page .sun-cultures article + article { padding-top:1.5rem; border-top:1px solid #bdc9b8; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .sunlit-page *, .sunlit-page *::before, .sunlit-page *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+
+/* Buyer-path refinement: coaching leads without adding another homepage section. */
+.sunlit-page .sun-practice-layout { display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(2rem,5vw,5rem); margin-top:2.5rem; }
+.sunlit-page .sun-coaching-feature { background:var(--sage); padding:clamp(1.5rem,3.2vw,3rem); align-self:start; }
+.sunlit-page .sun-coaching-feature h3 { font-size:clamp(2.6rem,4vw,3.5rem); }
+.sunlit-page .sun-coaching-feature .btn { margin-top:1rem; }
+.sunlit-page .sun-team-paths article + article { margin-top:1.8rem; padding-top:1.8rem; border-top:1px solid #cbd2c8; }
+.sunlit-page .sun-team-paths > .text-link { margin-top:1rem; }
+.sunlit-page .sun-proof-heading { margin-top:4rem; }
+.sunlit-page .sun-proof-three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.4rem; }
+.sunlit-page .sun-proof-three blockquote { font-size:clamp(1.65rem,2.15vw,2.15rem); }
+.sunlit-page .sun-more-proof { margin-top:2.5rem; border-block:1px solid #cbd2c8; padding:1rem 0; }
+.sunlit-page .sun-more-proof summary { cursor:pointer; font-weight:600; padding:.5rem 0; min-height:44px; }
+.sunlit-page .sun-more-proof .sun-quote { max-width:800px; padding-top:1.5rem; }
+.sunlit-page .sun-more-proof blockquote { font-size:clamp(1.6rem,2.3vw,2rem); }
+.sunlit-page .sun-offsite-formats { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,5rem); margin-top:3rem; }
+.sunlit-page .sun-offsite-formats article { border-top:2px solid #889b84; padding-top:1.5rem; min-width:0; }
+.sunlit-page .sun-documentary { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; display:block; }
+.sunlit-page .sun-offsite-landscape { display:block; width:100%; height:auto; object-fit:contain; }
+.sunlit-page .sun-offsite-hero, .sunlit-page .sun-speaking-hero { grid-template-columns:1.1fr 1fr; }
+.sunlit-page .sun-field-portrait { max-width:420px; margin:0 auto; }
+.sunlit-page .sun-lineage-photo { margin:0 0 2rem; max-width:420px; }
+.sunlit-page .sun-lineage-photo img { width:100%; height:auto; display:block; }
+.sunlit-page .sun-speaking-sage { background:var(--sage); }
+.sunlit-support { --dark:var(--ink); --cream:var(--linen); --stone:#d5ddd0; }
+.sunlit-support .eyebrow, .sunlit-support .micro-label { font-size:.875rem; letter-spacing:.05em; text-transform:none; color:var(--copper); }
+.sunlit-support .section { max-width:1280px; }
+.sunlit-support .section-shell { width:min(1180px,88%); }
+.sunlit-support .editorial-hero { background:var(--linen); color:var(--ink); }
+.sunlit-support .editorial-hero .lead { color:var(--text-muted); font-size:1.15rem; }
+.sunlit-support .page-jump { background:#fff; }
+.sunlit-support .page-jump a { font-size:.95rem; }
+.sunlit-support .work-practice--culture, .sunlit-support .coaching-card { background:var(--sage); }
+.sunlit-support .coaching-card { border-color:var(--forest); }
+.sunlit-support .work-detail h3, .sunlit-support .coaching-details h3 { font-family:var(--font-display); font-size:1.5rem; text-transform:none; }
+.sunlit-support .coaching-milestones li { font-size:1rem; }
+.sunlit-support .work-photo { background:var(--linen); padding:0 max(6%,calc((100% - 1180px)/2)); margin:0; }
+.sunlit-support .work-photo img { width:100%; height:auto; max-height:none; aspect-ratio:auto; object-fit:contain; }
+.sunlit-support .work-photo figcaption { position:static; color:var(--text-muted); padding:.8rem 0; }
+.sunlit-support .engagement-section { background:var(--linen); }
+.sunlit-support .engagement-field { background:var(--sage); padding:2rem; }
+.sunlit-support .rung-summary, .sunlit-support .rung-body p, .sunlit-support .rung-duration { font-size:1rem; }
+.sunlit-support .btn-arrow { font-size:.95rem; text-transform:none; letter-spacing:0; min-height:44px; align-items:center; color:var(--forest); }
+.sunlit-support .speaking-card__num { color:var(--copper); }
+.sunlit-support .speaking-card__content p, .sunlit-support .service-block__list li { font-size:1rem; }
+.sunlit-support .speaking-card__content h3 { font-size:clamp(1.8rem,2.5vw,2.4rem); }
+.sunlit-support .speaking-card .btn-arrow { max-width:190px; }
+.sunlit-support .cta-section { background:var(--forest); }
+.sunlit-support .cta-section__bg, .sunlit-support .cta-section__overlay { display:none; }
+.sunlit-support .cta-section__inner h2, .sunlit-support .cta-section__inner p { color:var(--linen); }
+.sunlit-support .cta-section .btn--primary { background:var(--linen); color:var(--forest) !important; border-color:var(--linen); }
+.sunlit-support .cta-section .btn--outline { color:var(--linen); border-color:var(--linen); }
+.sunlit-support .booking-hero { background:var(--linen); color:var(--ink); }
+.sunlit-support .booking-hero h1 { color:var(--ink); font-size:clamp(3rem,5vw,5.4rem); }
+.sunlit-support .booking-hero__sub { color:var(--forest); font-size:clamp(1.8rem,3vw,2.7rem); }
+.sunlit-support .booking-hero__body, .sunlit-support .booking-hero__credential { color:var(--text-muted); }
+.sunlit-support .booking-hero__credential { border-color:var(--stone); }
+.sunlit-support .booking-hero__credential a, .sunlit-support .booking-hero__linkedin a { color:var(--forest); }
+.sunlit-support .booking-section { background:var(--sage); }
+.sunlit-support .booking-panel { box-shadow:none; }
+.sunlit-support .booking-hero > .section-shell, .sunlit-support .booking-section > .section-shell { padding-block:0; }
+.sunlit-support .booking-fallback { align-items:center; }
+.sunlit-support .booking-fallback p { font-size:1rem; }
+@media (max-width:1180px) { .sunlit-page .nav__links { display:none; } }
+@media (max-width:800px) {
+  .sunlit-page .sun-practice-layout, .sunlit-page .sun-proof-three, .sunlit-page .sun-offsite-formats { grid-template-columns:1fr; gap:2rem; }
+  .sunlit-page .sun-offsite-hero, .sunlit-page .sun-speaking-hero { grid-template-columns:1fr; }
+  .sunlit-page .sun-proof-three .sun-quote + .sun-quote { border-top:1px solid #cbd2c8; padding-top:2rem; }
+  .sunlit-page .sun-lineage-photo { max-width:100%; }
+  .sunlit-support .booking-fallback { align-items:stretch; }
+}

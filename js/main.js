@@ -41,7 +41,7 @@
         else if (!event.shiftKey && index === targets.length - 1) { event.preventDefault(); toggle.focus(); }
       }
     });
-    window.matchMedia('(min-width: 1051px)').addEventListener('change', event => {
+    window.matchMedia('(min-width: 1181px)').addEventListener('change', event => {
       if (event.matches && !menu.hidden) setMenu(false, false);
     });
   }
@@ -65,7 +65,7 @@
   });
 
   const current = (window.location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const group = ['culture-cartography', 'class-iv'].includes(current) ? 'approach' : current;
+  const group = current;
   document.querySelectorAll('.nav__links a, .nav__mobile a').forEach(link => {
     if ((link.getAttribute('href') || '').replace(/\.html$/, '') === group && !link.classList.contains('nav__cta') && !link.classList.contains('nav__mobile-cta')) {
       link.setAttribute('aria-current', 'page');

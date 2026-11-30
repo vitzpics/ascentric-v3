@@ -569,3 +569,14 @@ details[open] > summary .disclosure-symbol { transform: rotate(45deg); }
 .class-matrix__x-scale { display:flex; justify-content:space-between; margin:.5rem 0 0 2.9rem; color:#8f9195; font-size:.58rem; font-weight:700; letter-spacing:.08em; }
 .class-matrix figcaption { margin:1.4rem 0 0 2.9rem; color:#aaa7a2; font-size:.72rem; line-height:1.6; max-width:560px; }
 @media(max-width:760px){.class-matrix{padding-left:1.85rem}.class-matrix__y-title{left:0;font-size:.62rem}.class-matrix__grid>div{min-height:105px;padding:.8rem}.class-matrix__grid strong{font-size:1.05rem}}
+
+/* Shared buyer navigation: identical destinations on every page. */
+.refined-page .nav__links { gap: clamp(.9rem, 1.6vw, 1.6rem); }
+.refined-page .nav__links a { white-space: nowrap; font-size: .875rem; letter-spacing: 0; }
+.refined-page .nav__cta { font-size: .8rem !important; text-transform: none; letter-spacing: 0; }
+.refined-page .nav__mobile a { min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 1180px) {
+  .refined-page .nav__links { display: none; }
+  .refined-page .nav__toggle { display: flex; }
+  .refined-page .nav__mobile.open { display: flex; }
+}
