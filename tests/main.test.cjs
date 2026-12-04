@@ -52,11 +52,12 @@ test('Current and legacy inquiry links select an available buyer-facing option',
 });
 
 test('The manual carousel supports three or more quotes and wraps accessibly', () => {
-  const slides = Array.from({length: 3}, () => ({hidden:false,attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
+  const slides = Array.from({length: 3}, () => ({hidden:false,style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
   const controls = {hidden:true};
   const status = {textContent:''};
   const handlers = {};
   const carousel = {
+    getAttribute: () => null,
     querySelectorAll: () => slides,
     querySelector: s => ({'.carousel-controls':controls,'[data-carousel-status]':status,'[data-carousel-prev]':{addEventListener:(n,f)=>handlers.prev=f},'[data-carousel-next]':{addEventListener:(n,f)=>handlers.next=f}})[s],
     addEventListener:(n,f)=>handlers[n]=f
@@ -85,4 +86,33 @@ test('An engagement deep link opens its native disclosure', () => {
   const window={matchMedia:()=>({matches:false}),addEventListener(){},location:{pathname:'/services.html',hash:'#diagnostic'}};
   vm.runInNewContext(source,{document,window});
   assert.equal(disclosure.open,true);
+});
+
+test('Homepage carousel shows three desktop quotes, wraps, and adapts to mobile without autoplay', () => {
+  const slides = Array.from({length:4}, () => ({hidden:false,style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v;}}));
+  const controls = {hidden:true};
+  const status = {textContent:''};
+  const handlers = {};
+  const media = {matches:true,addEventListener:(name,fn)=>handlers.resize=fn};
+  const carousel = {
+    getAttribute:()=> '3',
+    querySelectorAll:()=>slides,
+    querySelector:s=>({'.carousel-controls':controls,'[data-carousel-status]':status,'[data-carousel-prev]':{addEventListener:(n,f)=>handlers.prev=f},'[data-carousel-next]':{addEventListener:(n,f)=>handlers.next=f}})[s],
+    addEventListener:(n,f)=>handlers[n]=f
+  };
+  const document={querySelector:()=>null,querySelectorAll:s=>s==='.testimonial-carousel'?[carousel]:[],getElementById:()=>null};
+  const window={matchMedia:q=>q.includes('1000px')?media:{matches:true},addEventListener(){},location:{pathname:'/',hash:''}};
+  vm.runInNewContext(source,{document,window});
+  assert.deepEqual(slides.map(s=>s.hidden),[false,false,false,true]);
+  assert.equal(status.textContent,'Showing 1, 2, 3 of 4');
+  handlers.prev();
+  assert.deepEqual(slides.map(s=>s.hidden),[true,false,false,false]);
+  assert.equal(status.textContent,'Showing 2, 3, 4 of 4');
+  media.matches=false; handlers.resize();
+  assert.deepEqual(slides.map(s=>s.hidden),[true,false,true,true]);
+  assert.equal(status.textContent,'2 / 4');
+  handlers.next(); assert.equal(status.textContent,'3 / 4');
+  handlers.next(); handlers.next(); assert.equal(status.textContent,'1 / 4');
+  media.matches=true; handlers.resize();
+  assert.equal(slides.filter(s=>!s.hidden).length,3);
 });

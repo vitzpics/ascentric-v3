@@ -128,6 +128,15 @@
 .sunlit-page .sun-offsite-formats article { border-top:2px solid #889b84; padding-top:1.5rem; min-width:0; }
 .sunlit-page .sun-documentary { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; display:block; }
 .sunlit-page .sun-offsite-landscape { display:block; width:100%; height:auto; object-fit:contain; }
+.sunlit-page .sun-carlos-proof { max-width:960px; }
+.sunlit-page .sun-testimonial-track { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.4rem; }
+.sunlit-page .sun-testimonial-track .sun-quote { display:flex; flex-direction:column; min-width:0; margin:0; }
+.sunlit-page .sun-testimonial-track blockquote { flex:1; font-size:clamp(1.65rem,2.15vw,2.15rem); }
+.sunlit-page .sun-testimonial-carousel .carousel-controls { flex-wrap:wrap; justify-content:flex-start; margin-top:2rem; }
+.sunlit-page .sun-testimonial-carousel .carousel-controls button { width:auto; min-width:5rem; min-height:44px; padding:.55rem 1rem; font:inherit; color:var(--forest); border-color:var(--forest); }
+.sunlit-page .sun-testimonial-carousel .carousel-controls p { min-width:8rem; margin:0; font-size:.875rem; }
+.sunlit-page .sun-testimonial-carousel button:focus-visible { outline:3px solid var(--copper); outline-offset:4px; }
+@media (max-width:999px) { .sunlit-page .sun-testimonial-track { grid-template-columns:1fr; } }
 .sunlit-page .sun-offsite-hero, .sunlit-page .sun-speaking-hero { grid-template-columns:1.1fr 1fr; }
 .sunlit-page .sun-field-portrait { max-width:420px; margin:0 auto; }
 .sunlit-page .sun-lineage-photo { margin:0 0 2rem; max-width:420px; }
@@ -172,6 +181,22 @@
 .sunlit-support .booking-hero > .section-shell, .sunlit-support .booking-section > .section-shell { padding-block:0; }
 .sunlit-support .booking-fallback { align-items:center; }
 .sunlit-support .booking-fallback p { font-size:1rem; }
+/* Editorial consistency: retain the established layouts, brighten legacy pages. */
+.voice-editorial .editorial-hero, .voice-editorial .context-section, .voice-editorial .thesis-section, .voice-editorial .field-section, .voice-editorial .location-section { background:var(--linen); color:var(--ink); }
+.voice-editorial .lineage-section, .voice-editorial .frameworks-section, .voice-editorial .partnership-section { background:var(--sage); }
+.voice-editorial .editorial-hero h1, .voice-editorial .editorial-hero em { color:var(--ink); }
+.voice-editorial .editorial-hero p, .voice-editorial .about-opening-note { color:var(--text-muted); }
+.voice-editorial .about-human-hero .founder-image figcaption { color:var(--text-muted); font-size:.875rem; }
+.voice-editorial .section-shell p:not(.eyebrow):not(.micro-label):not(.thesis-aside), .voice-editorial .lineage-list details p, .voice-editorial .mapping-rows dd { font-size:1rem !important; line-height:1.75; }
+.voice-editorial .about-human-hero .lead, .voice-editorial .editorial-hero .lead { font-size:1.15rem !important; }
+.voice-editorial .approach-section { background:var(--forest); color:var(--linen); }
+.voice-editorial .approach-section p, .voice-editorial .approach-section h2, .voice-editorial .approach-section h3, .voice-editorial .approach-section .text-link { color:var(--linen); }
+.voice-editorial .approach-section .step-number, .voice-editorial .approach-section .eyebrow { color:#e0b897; }
+.voice-editorial .contact-refined { background:var(--linen); }
+.voice-editorial .contact-form-panel { background:var(--sage); border-color:#bbc9b4; }
+.voice-editorial .contact-form-panel input, .voice-editorial .contact-form-panel textarea, .voice-editorial .contact-form-panel select { background:#fff; color:var(--ink); font-size:1rem; }
+.voice-editorial .contact-layout .btn { font-size:.9rem; letter-spacing:0; }
+.voice-editorial .contact-direct > a { overflow-wrap:anywhere; }
 @media (max-width:1180px) { .sunlit-page .nav__links { display:none; } }
 @media (max-width:800px) {
   .sunlit-page .sun-practice-layout, .sunlit-page .sun-proof-three, .sunlit-page .sun-offsite-formats { grid-template-columns:1fr; gap:2rem; }

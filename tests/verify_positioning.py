@@ -15,26 +15,29 @@ assert 'class="sun-team-paths"' in home
 practice = home.split('class="sun-practice-layout"', 1)[1].split('Featured Summit Session', 1)[0]
 paths = re.findall(r'href="([^"]+)"', practice)
 assert paths == ['executive-coaching.html', 'services.html#team-development', 'services.html#culture', 'offsites.html'], paths
-assert 'class="sun-proof-three"' in home and '<summary>More experiences</summary>' in home
+assert 'data-visible-desktop="3"' in home and home.count('class="testimonial-slide sun-quote"') == 4
+assert 'data-carousel-prev' in home and 'data-carousel-next' in home and 'aria-live="polite"' in home
 assert home.count('<section') == 7
-assert 'You don’t have to navigate what’s next alone.' in home
+assert 'Good leaders are still learning.' in home
 assert home.index('class="sun-paths"') < home.index('Featured Summit Session')
 assert work.index('id="coaching"') < work.index('id="team-development"') < work.index('id="culture"')
 for anchor in ['build-culture', 'cultivate-culture', 'change-culture', 'repair-culture']:
     assert work.count('id="' + anchor + '"') == 1, anchor
 assert 'gap-figure' not in home + approach
 assert 'gap-plot' not in home + approach
-assert 'Three months.<br>Six conversations.' in work
-assert 'Coaching and advisory' in work
+assert 'three months, with six individual sessions' in work
+assert 'The three-month coaching partnership' in coaching
+assert 'Assessment and advisory support' in work
 for label in ['Culture Design', 'Culture Cultivation', 'Culture Transformation']:
     assert '<h3>' + label + '</h3>' in home and '<h3>' + label + '</h3>' in work
 assert 'No ongoing engagement required.' in home and 'No ongoing engagement required.' in work
-assert 'confidentiality' in work and 'confidentiality' in approach
+assert 'Coaching arrangements &amp; confidentiality' in coaching
+assert 'Personal coaching conversations remain confidential.' in approach
 assert set(re.findall(r'\$\d+(?:,\d{3})*', home + work + summit + coaching)) == {'$500'}
 assert '$500 · 90 minutes · Virtual' in summit
 assert 'Request a Summit Session' in summit and 'Book a Summit Session' not in summit
 assert 'interest=summit-session#contact-form' in summit
-assert 'not an instant booking or payment' in summit
+assert 'Sending a request does not book or charge you.' in summit
 assert '<strong>Amy Rader</strong><span>Colleague</span>' in home
 for private_detail in ['FitLot', 'Plan Bs', 'Plan A', 'deprioritizing a side project', 'refocusing his energy', 'redirecting energy']:
     assert private_detail not in home + summit, private_detail
@@ -44,7 +47,8 @@ assert '<section id="eq-i">' in coaching and 'interest=eq-i#contact-form' in coa
 assert 'self-report assessment' in coaching and 'not a clinical diagnosis' in coaching
 assert 'Former Fundraising and Development intern' in home
 assert 'not mandatory stages' in home
-assert 'testimonial-carousel' not in home
+assert 'A separate excerpt from the same testimonial' not in coaching
+assert 'His style is heart-forward and grounding, but he also pushes. […] I leave our sessions' in coaching
 assert '<video' not in coaching and '<iframe' not in coaching
 
 class Metadata(HTMLParser):

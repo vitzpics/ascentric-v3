@@ -55,11 +55,11 @@
   .matrix-y-title, .matrix-x-title { color:#f4f0e9; font-size:.78rem; font-weight:600; letter-spacing:.03em; }
   .matrix-y-title { position:absolute; top:calc(50% - 1.5rem); left:.15rem; margin:0; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg); white-space:nowrap; }
   .matrix-x-title { margin:.8rem 0 0 3.4rem; text-align:center; }
-  .matrix-body { display:grid; grid-template-columns:2.6rem 1fr; gap:.8rem; }
+  .matrix-body { display:grid; grid-template-columns:2.6rem minmax(0,1fr); gap:.8rem; }
   .matrix-y-scale { display:flex; flex-direction:column; justify-content:space-between; align-items:center; color:#8f9195; font-size:.62rem; font-weight:700; letter-spacing:.08em; padding:.25rem 0; }
   .matrix-y-scale span { writing-mode:vertical-rl; transform:rotate(180deg); }
-  .matrix-grid { display:grid; grid-template-columns:1fr 1fr; border-left:2px solid #bab9b6; border-bottom:2px solid #bab9b6; }
-  .matrix-cell { min-height:150px; padding:1.5rem; display:flex; flex-direction:column; justify-content:flex-end; border-top:1px solid #3e4044; border-right:1px solid #3e4044; }
+  .matrix-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); min-width:0; border-left:2px solid #bab9b6; border-bottom:2px solid #bab9b6; }
+  .matrix-cell { min-width:0; min-height:150px; padding:1.5rem; display:flex; flex-direction:column; justify-content:flex-end; border-top:1px solid #3e4044; border-right:1px solid #3e4044; overflow-wrap:anywhere; hyphens:auto; }
   .matrix-cell strong { font-family:var(--font-display); font-size:clamp(1.55rem,2.8vw,2.5rem); font-weight:400; line-height:1; color:#f4f0e9; }
   .matrix-cell span { margin-top:.55rem; color:#96989c; font-size:.72rem; line-height:1.45; }
   .matrix-cell--focus { background:#5b4231; }
@@ -104,11 +104,17 @@
     .condition { border-right:0; }
     .matrix-wrap { padding-left:2rem; }
     .matrix-y-title { left:0; font-size:.65rem; }
-    .matrix-body { grid-template-columns:1.8rem 1fr; gap:.55rem; }
+    .matrix-body { grid-template-columns:1.8rem minmax(0,1fr); gap:.55rem; }
     .matrix-cell { min-height:115px; padding:1rem .75rem; }
     .matrix-cell strong { font-size:1.25rem; }
     .matrix-x-scale, .matrix-x-title { margin-left:2.35rem; }
     .supporting-models, .offer-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:400px) {
+    .matrix-wrap { padding-left:1.25rem; }
+    .matrix-body { grid-template-columns:1rem minmax(0,1fr); gap:.4rem; }
+    .matrix-cell, .model--small .matrix-cell { padding:.9rem .6rem; }
+    .matrix-x-scale, .matrix-x-title { margin-left:1.4rem; }
   }
 </style>
 <link rel="stylesheet" href="css/culture-practice.css?v=1">
@@ -123,7 +129,7 @@
 <li><a href="offsites.html">Offsites</a></li>
 <li><a href="speaking.html">Speaking</a></li>
 <li><a href="about.html">About</a></li>
-<li><a href="https://tidycal.com/ascentric" class="nav__cta">Schedule an introductory call</a></li>
+<li><a href="https://tidycal.com/ascentric" class="nav__cta">Schedule a free introductory call</a></li>
 </ul>
 <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
 </nav>
@@ -133,18 +139,18 @@
 <a href="offsites.html">Offsites</a>
 <a href="speaking.html">Speaking</a>
 <a href="about.html">About</a>
-<a href="https://tidycal.com/ascentric" class="nav__mobile-cta">Schedule an introductory call</a>
+<a href="https://tidycal.com/ascentric" class="nav__mobile-cta">Schedule a free introductory call</a>
 </div>
 <main id="main" tabindex="-1">
 <header class="el-hero el-dark">
 <div class="section-shell el-hero__grid">
 <div>
 <p class="eyebrow">Class IV™ / Leadership development</p>
-<h1>Learn to lead.<br>Get the reps.</h1>
+<h1>Leadership is learned by leading.</h1>
 </div>
 <div>
 <p class="lead">Leadership takes practice with other people, real responsibility, and support while you learn.</p>
-<p>Class IV helps leaders prepare for work they can’t do alone. We design programs where people take a turn leading, get honest feedback, and try again. The practice has to carry into the teams and communities they return to.</p>
+<p>For years, I’ve trained people to guide newly formed groups. You can explain leadership, but at some point someone needs to take a turn, notice what happens, and try again. Class IV is how I bring that kind of learning into programs for emerging and experienced leaders.</p>
 </div>
 </div>
 </header>
@@ -161,11 +167,11 @@
 <div class="el-split">
 <div>
 <p class="eyebrow">The conditions</p>
-<h2>Support people.<br>Trust them with something real.</h2>
+<h2>Designing the learning environment</h2>
 </div>
 <div>
 <p class="lead">People need room to make decisions and enough support to learn from the result. We pay attention to who feels included, what each person is responsible for, and whether the group can speak honestly about how things went.</p>
-<p style="color:#625f5a; line-height:1.8; margin-top:1rem;">These are practical questions for designing a program, not a formula or a test of someone’s potential.</p>
+<p style="color:#625f5a; line-height:1.8; margin-top:1rem;">I use these five conditions to plan the experience and notice what the group needs.</p>
 </div>
 </div>
 <div class="conditions">
@@ -181,15 +187,15 @@
 <section class="el-section el-dark">
 <div class="section-shell">
 <div class="models-intro">
-<p class="eyebrow">Three tensions</p>
-<h2>Leadership develops between competing needs.</h2>
+<p class="eyebrow">Working models</p>
+<h2>Looking at the conditions together</h2>
 <p>The models are not personality tests or scores. They help leaders and program designers notice what an environment may be producing.</p>
 </div>
 
 <article class="model">
 <div class="model__header">
 <h3>Belonging × Challenge</h3>
-<p>Belonging without challenge can become comfort. Challenge without belonging produces self-protection. Development happens when people feel secure enough to remain present and stretched enough to discover new capacity.</p>
+<p>Belonging can give people the confidence to take on a challenge. Too little support can leave them protecting themselves instead of learning; too little challenge can leave them with no reason to stretch.</p>
 </div>
 <div class="matrix-wrap" role="img" aria-label="A two by two graph comparing belonging with challenge. High belonging and high challenge create growth and courage.">
 <p class="matrix-y-title">More belonging ↑</p>
@@ -242,7 +248,7 @@
 <div class="section-shell curriculum">
 <div>
 <p class="eyebrow">Practice that carries into the workday</p>
-<h2>Give people another chance<br>to try it.</h2>
+<h2>Practice during the workday</h2>
 <p class="lead" style="margin-top:1.5rem;">A workshop can open a useful conversation. People then need opportunities to lead a meeting, work through a disagreement, or ask for help on a project. We build in time to review what happened and put that learning to use.</p>
 </div>
 <ol class="curriculum-steps">
@@ -259,8 +265,8 @@
 <section class="el-section el-dark">
 <div class="section-shell">
 <div class="el-split">
-<div><p class="eyebrow">Develop the people who carry it</p><h2>Who will lead this<br>when I’m not here?</h2></div>
-<div><p class="lead">We design the program with you and train the people who will lead it. That can include co-facilitation, observation and feedback, or coaching as your own leaders take over. The aim is to leave you with more than a curriculum.</p></div>
+<div><p class="eyebrow">Develop the people who carry it</p><h2>Developing your internal facilitators</h2></div>
+<div><p class="lead">I design the program with you and help prepare the people who will lead it. We might co-facilitate at first, then use observation, feedback, and coaching as your leaders take over.</p></div>
 </div>
 <div class="offer-grid">
 <article class="offer-card"><h3>Organizations + companies</h3><p>Leadership systems grounded in the real work of leading.</p><ul><li>Emerging-leader and manager programs</li><li>Leadership cohorts and team development</li><li>Distributed leadership and decision-making</li><li>Facilitator and internal faculty development</li><li>Culture and operating-practice integration</li></ul></article>
@@ -272,20 +278,20 @@
 <section class="el-section lineage">
 <div class="section-shell el-split">
 <div><p class="eyebrow">Built across contexts</p><h2>From leadership-in-training programs to organizational life.</h2></div>
-<div><p>For more than two decades, Adam has designed and led developmental experiences across camps, classrooms, cross-cultural programs, experiential education, leadership cohorts, facilitator training, and organizations.</p><p style="margin-top:1rem;">The settings have changed. The central question has remained remarkably consistent.</p><p class="proof-line">How do separate people become a capable “we”?</p></div>
+<div><p>I’ve spent more than two decades developing leaders in classrooms, cross-cultural programs, and organizations. Much of that work was helping people learn to lead experiences for others.</p><p style="margin-top:1rem;">What I want people to take from that experience is the confidence and judgment to keep learning.</p><p class="proof-line">The practice belongs to the people doing the work.</p></div>
 </div>
 </section>
 
 <section class="page-close">
 <div class="section-shell">
 <p class="eyebrow">Build leadership capacity</p>
-<h2>Design how leadership develops here.</h2>
-<p>Whether you are strengthening leadership across an organization, building a cohort, or redesigning a developmental program, begin with what the context now demands.</p>
+<h2>Let’s build your leadership program.</h2>
+<p>Tell me who you’re developing and what you’d like them to become able to do.</p>
 <a href="contact.html?interest=leadership-development" class="btn btn--primary btn--lg">Start a conversation <span aria-hidden="true">↗</span></a>
 </div>
 </section>
 </main>
-<footer class="footer"><div class="footer__inner"><div class="footer__top"><div><a href="index.html" class="footer__brand-name" aria-label="Ascentric home">ascentric<span class="logo-dot-io">.io</span></a><p class="footer__brand-desc">Executive coaching, team development, and culture consulting.<br> Better ways of working together.</p><a href="mailto:hello@ascentric.io" class="footer__email">hello@ascentric.io</a></div><div class="footer__col"><p class="footer__col-title">Work</p><ul><li><a href="services.html#culture">Culture Consulting</a></li><li><a href="services.html#leadership-development">Team Development</a></li><li><a href="executive-coaching.html">Executive Coaching</a></li><li><a href="services.html#eq-i">EQ-i 2.0</a></li></ul></div><div class="footer__col"><p class="footer__col-title">Explore</p><ul><li><a href="approach.html">Our approach</a></li><li><a href="culture-cartography.html">Culture Cartography™</a></li><li><a href="class-iv.html">Class IV™</a></li><li><a href="class-iv-leadership.html">Class IV Leadership</a></li><li><a href="about.html">Adam’s story</a></li></ul></div><div class="footer__col"><p class="footer__col-title">Connect</p><ul><li><a href="contact.html">Start a conversation</a></li><li><a href="https://tidycal.com/ascentric" target="_blank" rel="noopener">Schedule a call ↗</a></li><li><a href="speaking.html">Speaking &amp; workshops</a></li><li><a href="contact.html#partnerships">Partnerships</a></li><li><a href="offsites.html">Offsites &amp; immersions</a></li></ul></div></div><div class="footer__bottom"><p class="footer__copy">&copy; 2026 Ascentric. All rights reserved.</p><div class="footer__social"><a href="https://linkedin.com/in/adamaronovitz" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/ascentric.io" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@ascentric.io">Email</a></div></div></div></footer>
-<script src="js/main.js?v=buyer-paths-1"></script>
+<footer class="footer"><div class="footer__inner"><div class="footer__top"><div><a href="index.html" class="footer__brand-name" aria-label="Ascentric home">ascentric<span class="logo-dot-io">.io</span></a><p class="footer__brand-desc">Executive coaching, team development, and culture consulting.<br> Better ways of working together.</p><a href="mailto:hello@ascentric.io" class="footer__email">hello@ascentric.io</a></div><div class="footer__col"><p class="footer__col-title">Work</p><ul><li><a href="services.html#culture">Culture Consulting</a></li><li><a href="services.html#leadership-development">Team Development</a></li><li><a href="executive-coaching.html">Executive Coaching</a></li><li><a href="services.html#eq-i">EQ-i 2.0</a></li></ul></div><div class="footer__col"><p class="footer__col-title">Explore</p><ul><li><a href="approach.html">Our approach</a></li><li><a href="culture-cartography.html">Culture Cartography</a></li><li><a href="class-iv.html">Class IV</a></li><li><a href="class-iv-leadership.html">Class IV Leadership</a></li><li><a href="about.html">Adam’s story</a></li></ul></div><div class="footer__col"><p class="footer__col-title">Connect</p><ul><li><a href="contact.html">Start a conversation</a></li><li><a href="https://tidycal.com/ascentric" target="_blank" rel="noopener">Schedule a call ↗</a></li><li><a href="speaking.html">Speaking &amp; workshops</a></li><li><a href="contact.html#partnerships">Partnerships</a></li><li><a href="offsites.html">Offsites &amp; immersions</a></li></ul></div></div><div class="footer__bottom"><p class="footer__copy">&copy; 2026 Ascentric. All rights reserved.</p><div class="footer__social"><a href="https://linkedin.com/in/adamaronovitz" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/ascentric.io" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@ascentric.io">Email</a></div></div></div></footer>
+<script src="js/main.js?v=voice-1"></script>
 </body>
 </html>

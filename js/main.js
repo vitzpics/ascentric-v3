@@ -67,7 +67,7 @@
   const current = (window.location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
   const group = current;
   document.querySelectorAll('.nav__links a, .nav__mobile a').forEach(link => {
-    if ((link.getAttribute('href') || '').replace(/\.html$/, '') === group && !link.classList.contains('nav__cta') && !link.classList.contains('nav__mobile-cta')) {
+    if ((link.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, '') === group && !link.classList.contains('nav__cta') && !link.classList.contains('nav__mobile-cta')) {
       link.setAttribute('aria-current', 'page');
     }
   });
@@ -78,17 +78,26 @@
     const controls = carousel.querySelector('.carousel-controls');
     if (slides.length < 2 || !controls) return;
     const status = carousel.querySelector('[data-carousel-status]');
+    const desktop = window.matchMedia('(min-width: 1000px)');
+    const desktopCount = Number(carousel.getAttribute('data-visible-desktop')) || 1;
     let currentSlide = 0;
     function showSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
+      const visibleCount = Math.min(slides.length, desktop.matches ? desktopCount : 1);
+      // Keep visual and screen-reader reading order identical, including at the ends.
+      const positions = slides.length - visibleCount + 1;
+      currentSlide = (index + positions) % positions;
       slides.forEach((slide, i) => {
-        slide.hidden = i !== currentSlide;
+        slide.hidden = i < currentSlide || i >= currentSlide + visibleCount;
         slide.setAttribute('role', 'group');
         slide.setAttribute('aria-roledescription', 'slide');
         slide.setAttribute('aria-label', `${i + 1} of ${slides.length}`);
       });
-      status.textContent = `${currentSlide + 1} / ${slides.length}`;
+      const visible = Array.from({ length: visibleCount }, (_, i) => currentSlide + i + 1);
+      status.textContent = visibleCount === 1
+        ? `${currentSlide + 1} / ${slides.length}`
+        : `Showing ${visible.join(', ')} of ${slides.length}`;
     }
+    desktop.addEventListener?.('change', () => showSlide(currentSlide));
     controls.hidden = false;
     carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => showSlide(currentSlide - 1));
     carousel.querySelector('[data-carousel-next]').addEventListener('click', () => showSlide(currentSlide + 1));
