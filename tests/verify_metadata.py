@@ -47,7 +47,8 @@ def verify():
         assert p.meta['twitter:card']=='summary_large_image',file
         assert len(p.icons)>=3 and all((ROOT/icon).is_file() for icon in p.icons),file
         for img in p.images:
-            assert img.get('alt'),(file,'empty image alt')
+            # Decorative artwork can be silent when the same figure supplies readable labels.
+            assert img.get('alt') or (img.get('alt') == '' and img.get('aria-hidden') == 'true'),(file,'missing image alternative')
             assert int(img.get('width','0'))>0 and int(img.get('height','0'))>0,(file,'image space not reserved')
     assert len(canonicals)==len(set(canonicals))==page_count,'Duplicate or missing canonicals'
     assert len(set(titles))==page_count and len(set(descriptions))==page_count,'Titles/descriptions must be page-specific'

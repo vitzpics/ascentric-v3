@@ -15,10 +15,10 @@ assert 'class="sun-team-paths"' in home
 practice = home.split('class="sun-practice-layout"', 1)[1].split('Featured Summit Session', 1)[0]
 paths = re.findall(r'href="([^"]+)"', practice)
 assert paths == ['executive-coaching.html', 'services.html#team-development', 'services.html#culture', 'offsites.html'], paths
-assert 'data-visible-desktop="3"' in home and home.count('class="testimonial-slide sun-quote"') == 4
+assert 'data-visible-desktop="3"' in home and home.count('class="testimonial-slide sun-quote"') == 5
 assert 'data-carousel-prev' in home and 'data-carousel-next' in home and 'aria-live="polite"' in home
 assert home.count('<section') == 7
-assert 'Good leaders are still learning.' in home
+assert 'The art of leadership begins with curiosity.' in home
 assert home.index('class="sun-paths"') < home.index('Featured Summit Session')
 assert work.index('id="coaching"') < work.index('id="team-development"') < work.index('id="culture"')
 for anchor in ['build-culture', 'cultivate-culture', 'change-culture', 'repair-culture']:

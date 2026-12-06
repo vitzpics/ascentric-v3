@@ -1,0 +1,99 @@
+/* December 5 editorial additions. Scoped to the six revised pages. */
+.revision-page .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.revision-page .research-note summary, .revision-page .condition-notes summary { display:flex; justify-content:space-between; align-items:center; gap:1rem; list-style:none; }
+.revision-page .research-note summary::after, .revision-page .condition-notes summary::after { content:"+"; font-family:var(--font-body); font-size:1.3rem; flex-shrink:0; }
+.revision-page .research-note[open] > summary::after, .revision-page .condition-notes details[open] > summary::after { content:"−"; }
+.revision-page .sun-hero h1 { max-width: 18ch; font-size: clamp(3.2rem,5.3vw,5.5rem); }
+.revision-page .capacity-practices { list-style: disc; padding-left: 1.15rem; }
+.revision-page .capacity-practices li { padding: .5rem 0; line-height: 1.7; color: #f3f4eb; }
+.revision-page .revealing-story { background: #e9ede1; }
+.revision-page .revealing-story__heading { padding-top: .25rem; }
+.revision-page .story-margin-note { font-family: var(--font-display); font-style: italic; font-size: 1.5rem !important; color: #566758; }
+.revision-page .practice-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 2.5rem 0 1.8rem; }
+.revision-page .practice-comparison th { text-align: left; color: #285344; font-weight: 600; padding: 1rem 1.3rem; border-bottom: 2px solid #809982; font-size: 1rem; }
+.revision-page .practice-comparison th:first-child { width: 39%; }
+.revision-page .practice-comparison td { padding: 1.25rem 1.3rem; vertical-align: top; border-bottom: 1px solid #cbd3c7; font-size: 1rem; line-height: 1.6; }
+.revision-page .practice-comparison td:first-child { color: #52605b; }
+.revision-page .practice-comparison td:last-child { font-family: var(--font-display); font-size: clamp(1.3rem,2.1vw,1.75rem); color: #285344; }
+.revision-page .practice-comparison tbody tr:nth-child(odd) { background: #f0f2e9; }
+.revision-page .practice-footnote { font-size: .94rem; color: #52605b; line-height: 1.75; max-width: 80ch; margin-top: 1.5rem; }
+.revision-page .practice-footnote a, .revision-page .research-note a, .revision-page .lineage p a { text-decoration: underline; text-underline-offset: .2em; }
+.revision-page .purposeful-play .story-photo { margin: 2rem 0 0; }
+.revision-page .story-photo img { display: block; width: 100%; height: auto; }
+.revision-page .research-note { border-block: 1px solid #bcc8b8; padding: .25rem 0; margin: 2rem 0; }
+.revision-page .research-note summary { color: #285344; font-weight: 600; padding: 1rem .2rem; cursor: pointer; min-height: 48px; }
+.revision-page .research-note[open] summary { margin-bottom: 1rem; }
+.revision-page .research-note ul, .revision-page .crew-practices ul { list-style: disc; padding-left: 1.2rem; margin: 1rem 0 1.5rem; }
+.revision-page .research-note li, .revision-page .crew-practices li { padding: .4rem 0; line-height: 1.7; }
+.revision-page .internal-development { border-top: 1px solid #aebda7; padding-top: 3rem; margin-top: 3.5rem; }
+.revision-page .internal-development > h3 { max-width: 850px; font-size: clamp(2rem,3.5vw,3rem); }
+.revision-page .internal-development .line-list { list-style: disc; padding-left: 1.2rem; }
+.revision-page .internal-development .line-list li { font-size: 1rem; padding: .65rem 0; }
+.revision-page .practice-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+.revision-page .progress-evidence { border-top: 1px solid #bcc8b8; margin-top: 3.5rem; padding-top: 2.5rem; }
+.revision-page .progress-evidence > p { max-width: 70ch; }
+.revision-page .progress-evidence dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 1.8rem; }
+.revision-page .progress-evidence dt { font-weight: 600; color: #285344; margin-bottom: .75rem; }
+.revision-page .progress-evidence dd { margin: 0; line-height: 1.8; color: #52605b; }
+.revision-page .crew-practices { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #bcc8b8; }
+.revision-page .crew-practices h3 { font-size: 2rem; }
+
+/* Class IV: one navigable landscape instead of several abstract matrices. */
+.revision-page.el-page .el-dark { background: #285344; color: #faf7f0; }
+.revision-page.el-page .el-dark h1, .revision-page.el-page .el-dark h2,
+.revision-page.el-page .el-dark h3, .revision-page.el-page .el-dark .practice-principle { color: #faf7f0; }
+.revision-page.el-page .el-dark .eyebrow { color: #e9c5a8; }
+.revision-page.el-page .el-dark p, .revision-page.el-page .el-dark .lead { color: #e4eadf; }
+.revision-page.el-page .el-dark .offer-card { background: #214739; border-color: #76917f; }
+.revision-page.el-page .el-dark .offer-card li { color: #f0f2e9; border-color: #76917f; font-size: 1rem; }
+.revision-page.el-page .el-section, .revision-page.el-page .page-close { padding-block: 0; }
+.revision-page.el-page .el-hero { padding: 82px 0 0; }
+.revision-page.el-page .el-thesis { border-color: #799280; padding-block: 2.8rem; }
+.revision-page.el-page .el-thesis .practice-principle { font-size: clamp(2rem,3.5vw,3.5rem); line-height: 1.2; max-width: 34ch; margin-bottom: 0; }
+.revision-page.el-page .curriculum-steps span { font-size: 1rem; }
+.revision-page.el-page .lineage { background: #e9ede1; }
+.revision-page .terrain-section .el-split p { color: #52605b; line-height: 1.8; }
+.revision-page .terrain-section h2 { max-width: 13ch; }
+.revision-page .terrain-figure { margin: 2.8rem 0 0; }
+.revision-page .terrain-map { position: relative; aspect-ratio: 1200/760; background: #f5f1e6; border: 1px solid #c5ccba; overflow: hidden; }
+.revision-page .terrain-map picture, .revision-page .terrain-map img { display: block; width: 100%; height: 100%; }
+.revision-page .terrain-map img { object-fit: cover; }
+.revision-page .terrain-destinations { list-style: none; padding: 0; margin: 0; }
+.revision-page .terrain-destinations li { position: absolute; left: var(--x); top: var(--y); }
+.revision-page .destination-belonging { --x:22%; --y:25%; }
+.revision-page .destination-challenge { --x:72%; --y:18%; }
+.revision-page .destination-ownership { --x:82%; --y:53%; }
+.revision-page .destination-reflection { --x:34%; --y:71%; }
+.revision-page .destination-contribution { --x:68%; --y:82%; }
+.revision-page .terrain-destinations a { display: block; position: relative; transform: translate(-50%,-7px); padding: 24px 5px 8px; min-height: 48px; color: #203e31; text-decoration: none; }
+.revision-page .terrain-destinations a::before { content: ""; position: absolute; top: 0; left: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: #285344; border: 3px solid #faf7f0; box-shadow: 0 0 0 1px #285344; }
+.revision-page .terrain-destinations span { display: block; padding: .3rem .65rem .4rem; background: #faf7f0; border: 1px solid #b2bfaa; font-family: var(--font-display); font-size: clamp(1.15rem,2.3vw,1.85rem); line-height: 1.1; }
+.revision-page .terrain-destinations a:hover span { background: #285344; color: #faf7f0; border-color: #285344; }
+.revision-page .terrain-destinations a:focus-visible { outline: 3px solid #94552d; outline-offset: 3px; }
+.revision-page .terrain-figure figcaption { max-width: 70ch; margin-top: 1rem; }
+.revision-page .condition-notes { margin-top: 2.5rem; border-top: 1px solid #bcc8b8; }
+.revision-page .condition-notes details { padding: 0; border-bottom: 1px solid #bcc8b8; scroll-margin-top: 110px; }
+.revision-page .condition-notes summary { cursor: pointer; padding: 1.15rem .35rem; color: #285344; font-family: var(--font-display); font-size: 1.65rem; min-height: 48px; }
+.revision-page .condition-notes details p { max-width: 72ch; padding-inline: .35rem; color: #52605b; }
+.revision-page .condition-notes details[open] { padding-bottom: 1rem; }
+.revision-page .condition-notes details:target { background: #e9ede1; }
+@media (max-width:760px) {
+ .revision-page .sun-hero h1 { max-width: 14ch; font-size: clamp(2.85rem,10vw,4.5rem); }
+ .revision-page .practice-comparison th, .revision-page .practice-comparison td { padding: 1rem .65rem; }
+ .revision-page .practice-comparison th { font-size: .9rem; }
+ .revision-page .practice-comparison td { font-size: .9rem; }
+ .revision-page .practice-comparison td:last-child { font-size: 1.2rem; }
+ .revision-page .progress-evidence dl, .revision-page .crew-practices { grid-template-columns: 1fr; gap: 1.7rem; }
+ .revision-page .practice-examples { grid-template-columns: 1fr; }
+ .revision-page.el-page .el-hero { padding-top: 74px; }
+ .revision-page .terrain-section h2 { max-width: none; }
+}
+@media (max-width:600px) {
+ .revision-page .terrain-map { aspect-ratio: 390/650; }
+ .revision-page .destination-belonging { --x:28%; --y:17%; }
+ .revision-page .destination-challenge { --x:72%; --y:36%; }
+ .revision-page .destination-ownership { --x:35%; --y:54%; }
+ .revision-page .destination-reflection { --x:70%; --y:74%; }
+ .revision-page .destination-contribution { --x:26%; --y:88%; }
+ .revision-page .terrain-destinations span { font-size: clamp(1.1rem,4.8vw,1.45rem); }
+}
